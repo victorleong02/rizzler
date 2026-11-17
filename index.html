@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rizzler</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Rizzler</h1>
+      <p>
+        Upload a WhatsApp chat export (.txt). It is read in your browser and
+        never uploaded anywhere.
+      </p>
+
+      <input type="file" id="file-input" accept=".txt" />
+
+      <div id="pick-person" hidden>
+        <label
+          >Which one is you?
+          <select id="person-select"></select>
+        </label>
+      </div>
+
+      <div id="results"></div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
