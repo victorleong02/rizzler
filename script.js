@@ -46,6 +46,7 @@ const fileInput = document.getElementById("file-input");
 const pickPerson = document.getElementById("pick-person");
 const personSelect = document.getElementById("person-select");
 const resultsEl = document.getElementById("results");
+const savedNotice = document.getElementById("saved-notice");
 
 // PARSE: turn the raw text file into a list of messages
 function parseChat(text) {
@@ -128,6 +129,9 @@ function scrub(text, otherNames) {
   let out = text
     .replace(/https?:\/\/\S+/gi, "[link]")
     .replace(/\S+@\S+\.\S+/g, "[email]")
+    .replace(/https?:\/\/\S+/gi, "[link]")
+    .replace(/\S+@\S+\.\S+/g, "[email]")
+    .replace(/(^|\s)@[\w.]{2,30}/g, "$1[handle]")
     .replace(/\+?\d[\d\s-]{7,}\d/g, "[number]");
 
   // hide the first names of everyone else in the chat
@@ -284,11 +288,30 @@ function saveProfile() {
   };
   localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
   profileStatus.textContent = "Saved " + kept.length + " samples.";
+  checkSavedProfile();
 }
 
 function deleteProfile() {
   localStorage.removeItem(PROFILE_KEY);
   profileStatus.textContent = "Saved profile deleted.";
+  checkSavedProfile();
+}
+
+function checkSavedProfile() {
+  try {
+    const text = localStorage.getItem(PROFILE_KEY);
+    if (!text) {
+      savedNotice.hidden = true;
+      return;
+    }
+    const profile = JSON.parse(text);
+    savedNotice.textContent =
+      "Saved profile found (" + profile.samples.length + " samples)";
+    savedNotice.hidden = false;
+  } catch (error) {
+    console.log("Could not read saved profile:", error);
+    savedNotice.hidden = true;
+  }
 }
 
 saveProfileBtn.addEventListener("click", saveProfile);
@@ -358,3 +381,5 @@ personSelect.addEventListener("change", function () {
   render(analyze(personSelect.value));
   showProfile(personSelect.value);
 });
+
+checkSavedProfile();
