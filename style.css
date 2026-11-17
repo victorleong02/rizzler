@@ -22,3 +22,32 @@ main {
 #results p {
   margin: 8px 0;
 }
+
+#profile-section {
+  margin-top: 24px;
+  border-top: 2px solid #eee;
+  padding-top: 16px;
+}
+
+#samples {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+#samples label {
+  display: block;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+#profile-section button {
+  padding: 8px 12px;
+  margin-right: 6px;
+  border-radius: 8px;
+  border: 2px solid #333;
+  cursor: pointer;
+}
