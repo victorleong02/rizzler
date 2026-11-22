@@ -24,6 +24,10 @@ app.post("/api/suggest", (req, res) => {
   });
 });
 
+app.get("/api/health", (req, res) =>
+  res.json({ ok: true, time: new Date().toISOString() })
+);
+
 app.listen(PORT, () => {
   console.log("Rizzler running at http://localhost:" + PORT);
 });
